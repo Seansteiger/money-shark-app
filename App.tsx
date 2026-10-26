@@ -444,36 +444,32 @@ export default function App() {
         const savedClientSort = (await getClientSortPreference()) || localStorage.getItem('ms_preference_client_sort');
         if (savedClientSort && isMounted) setCustomerSortBy(savedClientSort as any);
 
-        // Check 24-Hour Update Announcement & Notification
-        const now = Date.now();
-        const isWithin24Hours = now >= UPDATE_ANNOUNCEMENT_START && now <= (UPDATE_ANNOUNCEMENT_START + UPDATE_ANNOUNCEMENT_WINDOW);
-        if (isWithin24Hours) {
-          const hasSeen = (await getUpdateNoticeSeen(UPDATE_ANNOUNCEMENT_ID)) || (typeof localStorage !== 'undefined' && localStorage.getItem(`ms_update_seen_${UPDATE_ANNOUNCEMENT_ID}`) === 'true');
-          if (!hasSeen && isMounted) {
-            setShowUpdateAnnouncement(true);
-            setShowUpdateNotificationBanner(true);
+        // Check Update Announcement & Notification (displays once per release)
+        const hasSeen = (await getUpdateNoticeSeen(UPDATE_ANNOUNCEMENT_ID)) || (typeof localStorage !== 'undefined' && localStorage.getItem(`ms_update_seen_${UPDATE_ANNOUNCEMENT_ID}`) === 'true');
+        if (!hasSeen && isMounted) {
+          setShowUpdateAnnouncement(true);
+          setShowUpdateNotificationBanner(true);
 
-            // Send native browser notification if supported
-            if (typeof window !== 'undefined' && 'Notification' in window) {
-              if (Notification.permission === 'granted') {
-                try {
-                  new Notification("Updates Summary - Money-Shark", {
-                    body: "7-Day Grace Period protection, Half-Payment installments, and Monthly Expenditure analytics.",
-                    icon: "/icons/icon-192x192.png",
-                  });
-                } catch {}
-              } else if (Notification.permission === 'default') {
-                try {
-                  Notification.requestPermission().then((perm) => {
-                    if (perm === 'granted') {
-                      new Notification("Updates Summary - Money-Shark", {
-                        body: "7-Day Grace Period protection, Half-Payment installments, and Monthly Expenditure analytics.",
-                        icon: "/icons/icon-192x192.png",
-                      });
-                    }
-                  });
-                } catch {}
-              }
+          // Send native browser notification if supported
+          if (typeof window !== 'undefined' && 'Notification' in window) {
+            if (Notification.permission === 'granted') {
+              try {
+                new Notification("Updates Summary - Money-Shark", {
+                  body: "7-Day Grace Period protection, Half-Payment installments, and Monthly Expenditure analytics.",
+                  icon: "/icons/icon-192x192.png",
+                });
+              } catch {}
+            } else if (Notification.permission === 'default') {
+              try {
+                Notification.requestPermission().then((perm) => {
+                  if (perm === 'granted') {
+                    new Notification("Updates Summary - Money-Shark", {
+                      body: "7-Day Grace Period protection, Half-Payment installments, and Monthly Expenditure analytics.",
+                      icon: "/icons/icon-192x192.png",
+                    });
+                  }
+                });
+              } catch {}
             }
           }
         }
@@ -1119,6 +1115,7 @@ export default function App() {
 
   const handleDismissUpdateBanner = () => {
     setShowUpdateNotificationBanner(false);
+    saveUpdateNoticeSeen(UPDATE_ANNOUNCEMENT_ID);
   };
 
   // --- Customer & Loan Helpers ---
@@ -3524,7 +3521,7 @@ export default function App() {
                     </span>
                   </div>
                   <p className="text-xs text-slate-600 dark:text-shark-300 truncate sm:whitespace-normal">
-                    Add loan on closed records, persistent client list, and permanent sorting preferences are now active.
+                    7-Day Grace Period, Pay in Halves (50%), and Monthly Expenditure tracking are now active.
                   </p>
                 </div>
               </div>

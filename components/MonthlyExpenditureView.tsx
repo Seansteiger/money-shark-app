@@ -125,7 +125,7 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
 
   // Expense categories breakdown for active month
   const activeMonthCategoryBreakdown = useMemo(() => {
-    const monthExpenses = expenses.filter((e) => e.date.startsWith(activeMonth.monthKey));
+    const monthExpenses = expenses.filter((e) => e.date && e.date.startsWith(activeMonth.monthKey));
     const catMap = new Map<string, number>();
     monthExpenses.forEach((e) => {
       catMap.set(e.category, (catMap.get(e.category) || 0) + e.amount);
@@ -135,6 +135,11 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
       amount: total,
     }));
   }, [expenses, activeMonth.monthKey]);
+
+  const getExpenseDefaultDate = () => {
+    const today = new Date().toISOString().split('T')[0];
+    return activeMonth.monthKey === currentMonthKey ? today : `${activeMonth.monthKey}-01`;
+  };
 
   const handleDeleteExpenseClick = async (expenseId: string) => {
     if (!window.confirm('Are you sure you want to delete this expense record?')) {
@@ -174,7 +179,7 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
         <div className="flex items-center gap-2 flex-wrap">
           <button
             type="button"
-            onClick={() => onOpenExpenseModal(activeMonth.monthKey + '-01')}
+            onClick={() => onOpenExpenseModal(getExpenseDefaultDate())}
             className="px-3.5 py-2 bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-amber-900/20 cursor-pointer active:scale-95 flex items-center gap-1.5"
           >
             <span>💸</span>
@@ -648,7 +653,7 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
             <div className="flex items-center justify-center gap-2 pt-2">
               <button
                 type="button"
-                onClick={() => onOpenExpenseModal(activeMonth.monthKey + '-01')}
+                onClick={() => onOpenExpenseModal(getExpenseDefaultDate())}
                 className="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-500 text-white rounded-xl text-xs font-semibold transition-all shadow-sm cursor-pointer"
               >
                 + Log Expense
