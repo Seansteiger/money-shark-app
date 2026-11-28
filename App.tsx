@@ -340,6 +340,7 @@ export default function App() {
   const [showWalkthroughModal, setShowWalkthroughModal] = useState(false);
   const [walkthroughStep, setWalkthroughStep] = useState(0);
   const [dismissedDashboardHint, setDismissedDashboardHint] = useState(false);
+  const [showDeprecationNotice, setShowDeprecationNotice] = useState(true);
 
   // Customer Management Modal State
   const [showCustomerModal, setShowCustomerModal] = useState(false);
@@ -2061,6 +2062,37 @@ export default function App() {
     </button>
   );
 
+  const deprecationNotice = showDeprecationNotice ? (
+    <div
+      role="alert"
+      className="fixed top-3 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-lg z-[60] animate-in fade-in slide-in-from-top-2 duration-200"
+    >
+      <div className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-amber-50/95 dark:bg-amber-950/95 backdrop-blur-md border border-amber-300 dark:border-amber-500/40 shadow-xl text-amber-900 dark:text-amber-100">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="p-1.5 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+              <path d="M12 9v4" />
+              <path d="M12 17h.01" />
+            </svg>
+          </span>
+          <p className="text-xs sm:text-sm font-semibold leading-snug">
+            Backend version deprecated, update within 2 days.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setShowDeprecationNotice(false)}
+          className="p-1.5 rounded-xl text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 transition-colors shrink-0 cursor-pointer"
+          aria-label="Dismiss notification"
+          title="Dismiss notification"
+        >
+          <Icons.X />
+        </button>
+      </div>
+    </div>
+  ) : null;
+
   // --- Auth Render ---
   if (authLoading || (isUrlCodePending && !isAuthenticated)) {
     return (
@@ -2076,6 +2108,7 @@ export default function App() {
   if (!isAuthenticated) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-shark-900 text-white font-sans">
+        {deprecationNotice}
         <div className="w-full max-w-md p-8 bg-shark-800 rounded-3xl shadow-2xl border border-shark-700 mx-4 animate-in fade-in zoom-in-95 duration-200">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold tracking-tight mb-2">
@@ -2518,6 +2551,7 @@ export default function App() {
   if (isAppShieldLocked && (settings.isBiometricLockEnabled || getLocalBiometricState().enabled)) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen bg-shark-950 text-white font-sans px-4 relative overflow-hidden">
+        {deprecationNotice}
         {/* Ambient Glow */}
         <div className="absolute w-96 h-96 bg-money-500/10 rounded-full blur-3xl pointer-events-none -top-20 -left-20"></div>
         <div className="absolute w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -bottom-20 -right-20"></div>
@@ -2587,6 +2621,7 @@ export default function App() {
 
   return (
     <div className="flex h-screen bg-slate-50 dark:bg-shark-900 text-slate-900 dark:text-slate-200 font-sans overflow-hidden transition-colors duration-300 relative">
+      {deprecationNotice}
 
       {/* HEADER - VISIBLE ALWAYS */}
       <header className="absolute top-0 left-0 right-0 h-16 bg-white dark:bg-shark-900 border-b border-slate-200 dark:border-shark-800 z-20 flex items-center justify-between px-4">
