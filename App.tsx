@@ -2077,7 +2077,7 @@ export default function App() {
             </svg>
           </span>
           <p className="text-xs sm:text-sm font-semibold leading-snug">
-            Backend version deprecated, update within 2 days.
+            Backend version deprecated, update within 1 day.
           </p>
         </div>
         <button
