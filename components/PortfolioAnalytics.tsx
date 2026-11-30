@@ -200,10 +200,12 @@ export const PortfolioAnalytics: React.FC<PortfolioAnalyticsProps> = ({
       <div className="px-5 md:px-6 py-3.5 bg-gradient-to-r from-slate-50 via-amber-500/5 to-emerald-500/5 dark:from-shark-900/60 dark:via-amber-500/5 dark:to-emerald-500/5 border-t border-slate-100 dark:border-shark-750 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-3 flex-wrap">
           <span className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-            <span>📅</span>
+            <svg className="w-4 h-4 text-slate-500 dark:text-shark-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
             <span>{curMonthLabel} Cash Flow:</span>
           </span>
-          <span className="text-rose-600 dark:text-rose-400 font-semibold font-mono">
+          <span className="text-slate-900 dark:text-white font-semibold font-mono">
             Expenditure: {formatCurrency(curMonthExpenditure)}
           </span>
           <span className="text-slate-300 dark:text-shark-600 hidden sm:inline">•</span>

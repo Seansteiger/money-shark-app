@@ -227,7 +227,9 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
 
           {/* Month Dropdown Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-base select-none">📅</span>
+            <svg className="w-5 h-5 text-slate-600 dark:text-shark-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
             <select
               value={selectedMonthKey}
               onChange={(e) => setSelectedMonthKey(e.target.value)}
@@ -272,13 +274,13 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
       {/* KPI Summary Cards for Selected Month */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* 1. Total Monthly Expenditure */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-shark-800 border border-rose-200/60 dark:border-rose-900/40 shadow-sm relative overflow-hidden group">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-500 to-amber-500" />
-          <div className="text-[11px] font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider mb-1 flex items-center justify-between">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-shark-800 border border-slate-200 dark:border-shark-700 shadow-sm relative overflow-hidden group">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-slate-400 dark:bg-white/80" />
+          <div className="text-[11px] font-bold text-slate-600 dark:text-slate-200 uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Total Expenditure</span>
             <span>💸</span>
           </div>
-          <div className="text-xl sm:text-2xl font-bold font-mono text-rose-600 dark:text-rose-400">
+          <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 dark:text-white">
             {formatCurrency(activeMonth.totalExpenditure)}
           </div>
           <div className="text-[10px] sm:text-[11px] text-slate-500 dark:text-shark-400 mt-1.5 flex flex-col gap-0.5">
@@ -359,8 +361,8 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
               </p>
             </div>
             <div className="flex items-center gap-3 text-[11px] font-semibold">
-              <span className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400">
-                <span className="w-2.5 h-2.5 rounded-sm bg-rose-500" /> Expenditure
+              <span className="flex items-center gap-1.5 text-slate-700 dark:text-white">
+                <span className="w-2.5 h-2.5 rounded-sm bg-slate-700 dark:bg-white" /> Expenditure
               </span>
               <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
                 <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500" /> Collections
@@ -391,7 +393,7 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
                     {/* Expenditure Bar */}
                     <div className="w-3 bg-slate-200 dark:bg-shark-700 rounded-t-sm h-full flex items-end overflow-hidden">
                       <div
-                        className="w-full bg-rose-500 transition-all duration-300"
+                        className="w-full bg-slate-700 dark:bg-white transition-all duration-300"
                         style={{ height: `${Math.max(6, m.expPercent)}%` }}
                         title={`Expenditure: ${formatCurrency(m.totalExpenditure)}`}
                       />
@@ -466,7 +468,7 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
               onClick={() => setFilterTab('EXPENDITURE')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 filterTab === 'EXPENDITURE'
-                  ? 'bg-rose-600 text-white shadow-sm shadow-rose-900/20'
+                  ? 'bg-slate-800 dark:bg-white text-white dark:text-shark-900 shadow-sm'
                   : 'text-slate-500 dark:text-shark-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -590,7 +592,7 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
                       <div
                         className={`text-sm sm:text-base font-bold font-mono ${
                           isOutflow
-                            ? 'text-rose-600 dark:text-rose-400'
+                            ? 'text-slate-900 dark:text-white'
                             : 'text-emerald-600 dark:text-emerald-400'
                         }`}
                       >
