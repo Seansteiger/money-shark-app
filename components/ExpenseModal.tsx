@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { EXPENSE_CATEGORIES } from '../utils/monthlyCalculations';
+import { AppIcons, CategoryIcon } from './Icons';
 
 interface ExpenseModalProps {
   isOpen: boolean;
@@ -101,8 +102,8 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
         {/* Modal Header */}
         <div className="p-5 border-b border-slate-100 dark:border-shark-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg shadow-sm border border-amber-500/20">
-              💸
+            <div className="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-sm border border-amber-500/20">
+              <AppIcons.Banknote className="w-5 h-5" />
             </div>
             <div>
               <h3 id="expense-modal-title" className="text-base font-bold text-slate-900 dark:text-white leading-tight">
@@ -193,7 +194,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                         : 'bg-slate-50 dark:bg-shark-950/60 border-slate-200 dark:border-shark-800 hover:border-slate-300 dark:hover:border-shark-700'
                     }`}
                   >
-                    <span className="text-base shrink-0">{cat.icon}</span>
+                    <CategoryIcon category={cat.id} className={`w-4 h-4 shrink-0 ${cat.color}`} />
                     <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">
                       {cat.label}
                     </span>
@@ -253,7 +254,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                 </>
               ) : (
                 <>
-                  <span>✓</span>
+                  <AppIcons.Check className="w-4 h-4" />
                   <span>Save Expense</span>
                 </>
               )}

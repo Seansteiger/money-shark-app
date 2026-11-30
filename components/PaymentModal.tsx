@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Loan, Customer, Repayment } from '../types';
 import { LoanCalculations, formatCurrency, formatDate } from '../utils/calculations';
+import { AppIcons } from './Icons';
 
 interface PaymentModalProps {
   isOpen: boolean;
@@ -209,7 +210,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         {calculations.isInGracePeriod && (
           <div className="px-6 py-2.5 bg-emerald-500/10 dark:bg-emerald-950/40 border-b border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs flex items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-2">
-              <span className="text-base">🛡️</span>
+              <AppIcons.ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
               <div>
                 <strong>7-Day Grace Period Active:</strong>{' '}
                 <span>{calculations.graceDaysRemaining} day{calculations.graceDaysRemaining === 1 ? '' : 's'} remaining to pay without extra interest.</span>
@@ -246,8 +247,14 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           <div className="mt-3">
             <div className="flex justify-between text-[11px] text-shark-400 mb-1">
               <span>Repayment Progress</span>
-              <span className="font-semibold text-white">
-                {calculations.repaymentProgress}% Settled {calculations.isHalfPaid && '• 🌓 1st Half Paid'}
+              <span className="font-semibold text-white flex items-center gap-1.5">
+                <span>{calculations.isHalfPaid ? `${calculations.repaymentProgress}% Settled •` : `${calculations.repaymentProgress}% Settled`}</span>
+                {calculations.isHalfPaid && (
+                  <span className="inline-flex items-center gap-1">
+                    <AppIcons.HalfCircle className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>1st Half Paid</span>
+                  </span>
+                )}
               </span>
             </div>
             <div className="w-full h-2 bg-shark-800 rounded-full overflow-hidden">
@@ -314,7 +321,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                           : 'text-slate-600 dark:text-shark-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
-                      <span>🌓</span>
+                      <AppIcons.HalfCircle className="w-4 h-4" />
                       <span>Pay in Halves (50%)</span>
                     </button>
                     <button
@@ -326,7 +333,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                           : 'text-slate-600 dark:text-shark-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
-                      <span>🏁</span>
+                      <AppIcons.CheckCircle className="w-4 h-4" />
                       <span>Full Settlement</span>
                     </button>
                     <button
@@ -338,7 +345,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                           : 'text-slate-600 dark:text-shark-300 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
-                      <span>✏️</span>
+                      <AppIcons.Pencil className="w-4 h-4" />
                       <span>Custom Amount</span>
                     </button>
                   </div>
@@ -349,7 +356,9 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
               {paymentMode === 'HALF' && remaining > 0 && (
                 <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-xs text-emerald-700 dark:text-emerald-300 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-xl">🌓</span>
+                    <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                      <AppIcons.HalfCircle className="w-4 h-4" />
+                    </div>
                     <div>
                       <strong className="block text-slate-900 dark:text-white">
                         {alreadyRepaid >= baseHalf - 0.05 ? '2nd Half / Final Settlement' : '1st Half Installment (50%)'}
@@ -403,7 +412,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                       }}
                       className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 transition-all active:scale-95 cursor-pointer flex items-center gap-1"
                     >
-                      <span>🌓</span> Pay Half ({formatCurrency(computedHalfAmount)})
+                      <AppIcons.HalfCircle className="w-3.5 h-3.5" /> Pay Half ({formatCurrency(computedHalfAmount)})
                     </button>
                     <button
                       type="button"
@@ -412,7 +421,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                       }}
                       className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 dark:bg-shark-800 hover:bg-slate-200 dark:hover:bg-shark-700 text-slate-600 dark:text-shark-300 border border-slate-200 dark:border-shark-700 transition-all active:scale-95 cursor-pointer flex items-center gap-1"
                     >
-                      <span>🏁</span> Pay Full ({formatCurrency(remaining)})
+                      <AppIcons.CheckCircle className="w-3.5 h-3.5" /> Pay Full ({formatCurrency(remaining)})
                     </button>
                     {[100, 250, 500].filter((val) => val < remaining).map((val) => (
                       <button
@@ -447,9 +456,15 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                     <span>Status After Payment:</span>
                     <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                       {projectedBalance <= 0.01 ? (
-                        <span>🎉 100% Fully Settled (Paid in Full)</span>
+                        <span className="inline-flex items-center gap-1">
+                          <AppIcons.CheckCircle className="w-3.5 h-3.5" />
+                          <span>100% Fully Settled (Paid in Full)</span>
+                        </span>
                       ) : projectedRepaid >= baseHalf - 0.05 ? (
-                        <span>🌓 1st Half Complete ({projectedProgress}% Settled)</span>
+                        <span className="inline-flex items-center gap-1">
+                          <AppIcons.HalfCircle className="w-3.5 h-3.5" />
+                          <span>1st Half Complete ({projectedProgress}% Settled)</span>
+                        </span>
                       ) : (
                         <span>{projectedProgress}% Settled</span>
                       )}
@@ -519,7 +534,9 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
               {loanRepayments.length === 0 ? (
                 loan.status === 'PAID' ? (
                   <div className="text-center py-10 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 rounded-2xl border border-emerald-500/20 p-6 space-y-2">
-                    <div className="text-3xl mb-1">✓</div>
+                    <div className="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-1">
+                      <AppIcons.Check className="w-5 h-5" />
+                    </div>
                     <p className="text-sm font-bold text-slate-900 dark:text-white">Settled in Full</p>
                     <p className="text-xs text-slate-500 dark:text-shark-400">
                       Total debt of {formatCurrency(calculations.totalAmount)} was marked as paid and closed.
@@ -527,7 +544,9 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                   </div>
                 ) : (
                   <div className="text-center py-10 text-slate-400 dark:text-shark-500 bg-slate-50 dark:bg-shark-900/50 rounded-2xl border border-dashed border-slate-200 dark:border-shark-800">
-                    <div className="text-3xl mb-2">📋</div>
+                    <div className="w-10 h-10 rounded-2xl bg-slate-200/60 dark:bg-shark-800 text-slate-400 flex items-center justify-center mx-auto mb-2">
+                      <AppIcons.Clipboard className="w-5 h-5" />
+                    </div>
                     <p className="text-sm font-semibold text-slate-700 dark:text-shark-300">No installments logged yet</p>
                     <p className="text-xs text-slate-500 dark:text-shark-500 mt-1">
                       Use the "+ Log Transaction" tab to record customer payments.
@@ -546,8 +565,12 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                         className="p-3.5 rounded-2xl bg-slate-50 dark:bg-shark-900 border border-slate-200 dark:border-shark-800 flex items-center justify-between gap-3 hover:border-emerald-500/50 transition-colors"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-sm shrink-0">
-                            {isHalfNote ? '🌓' : '✓'}
+                          <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                            {isHalfNote ? (
+                              <AppIcons.HalfCircle className="w-4 h-4" />
+                            ) : (
+                              <AppIcons.Check className="w-4 h-4" />
+                            )}
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">

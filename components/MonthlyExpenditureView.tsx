@@ -9,6 +9,7 @@ import {
   EXPENSE_CATEGORIES,
 } from '../utils/monthlyCalculations';
 import { exportMonthlyRecordsToCsv } from '../utils/exportCsv';
+import { AppIcons, CategoryIcon } from './Icons';
 
 interface MonthlyExpenditureViewProps {
   loans: Loan[];
@@ -182,8 +183,8 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
             onClick={() => onOpenExpenseModal(getExpenseDefaultDate())}
             className="px-3.5 py-2 bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-amber-900/20 cursor-pointer active:scale-95 flex items-center gap-1.5"
           >
-            <span>💸</span>
-            <span>+ Log Expense</span>
+            <AppIcons.Banknote className="w-4 h-4" />
+            <span>Log Expense</span>
           </button>
 
           <button
@@ -191,8 +192,8 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
             onClick={onOpenNewLoan}
             className="px-3.5 py-2 bg-money-600 hover:bg-money-500 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-money-900/20 cursor-pointer active:scale-95 flex items-center gap-1.5"
           >
-            <span>➕</span>
-            <span>+ Issue Loan</span>
+            <AppIcons.Plus className="w-4 h-4" />
+            <span>Issue Loan</span>
           </button>
 
           <button
@@ -278,7 +279,7 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
           <div className="absolute top-0 left-0 right-0 h-1 bg-slate-400 dark:bg-white/80" />
           <div className="text-[11px] font-bold text-slate-600 dark:text-slate-200 uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Total Expenditure</span>
-            <span>💸</span>
+            <AppIcons.Banknote className="w-4 h-4 text-slate-400 dark:text-slate-300" />
           </div>
           <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 dark:text-white">
             {formatCurrency(activeMonth.totalExpenditure)}
@@ -294,7 +295,7 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-500" />
           <div className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Cash Collected</span>
-            <span>📥</span>
+            <AppIcons.ArrowDownLeft className="w-4 h-4 text-emerald-500" />
           </div>
           <div className="text-xl sm:text-2xl font-bold font-mono text-emerald-600 dark:text-emerald-400">
             {formatCurrency(activeMonth.cashCollected)}
@@ -313,7 +314,7 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
           />
           <div className="text-[11px] font-bold text-slate-400 dark:text-shark-400 uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Net Cash Flow</span>
-            <span>⚖️</span>
+            <AppIcons.Scale className="w-4 h-4 text-slate-400 dark:text-shark-400" />
           </div>
           <div
             className={`text-xl sm:text-2xl font-bold font-mono ${
@@ -337,7 +338,7 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-money-500 to-indigo-500" />
           <div className="text-[11px] font-bold text-slate-400 dark:text-shark-400 uppercase tracking-wider mb-1 flex items-center justify-between">
             <span>Records Volume</span>
-            <span>📑</span>
+            <AppIcons.FileText className="w-4 h-4 text-slate-400 dark:text-shark-400" />
           </div>
           <div className="text-xl sm:text-2xl font-bold font-mono text-slate-900 dark:text-white">
             {activeMonth.records.length}
@@ -354,7 +355,7 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <span>📊</span> 6-Month Expenditure vs Collections Trend
+                <AppIcons.BarChart className="w-4 h-4 text-money-500" /> 6-Month Expenditure vs Collections Trend
               </h3>
               <p className="text-[11px] text-slate-500 dark:text-shark-400">
                 Visual side-by-side comparison of Outflow (Expenditure) vs Inflow (Repayments).
@@ -436,7 +437,7 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
                 key={cat.id}
                 className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-2 ${cat.badgeBg}`}
               >
-                <span>{cat.icon}</span>
+                <CategoryIcon category={cat.id} className={`w-3.5 h-3.5 ${cat.color}`} />
                 <span className={cat.color}>{cat.label}:</span>
                 <span className="font-mono font-bold">{formatCurrency(cat.amount)}</span>
               </div>
@@ -509,16 +510,17 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-9 pr-7 py-1.5 bg-slate-50 dark:bg-shark-900 border border-slate-200 dark:border-shark-700 rounded-xl text-slate-900 dark:text-white text-xs outline-none focus:border-money-500 transition-colors"
             />
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">
-              🔍
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+              <AppIcons.Search className="w-3.5 h-3.5" />
             </span>
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                aria-label="Clear search"
               >
-                ✕
+                <AppIcons.X className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
@@ -550,7 +552,13 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
                           : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                       }`}
                     >
-                      {isRepayment ? '📥' : isExpense ? '💸' : '🏷️'}
+                      {isRepayment ? (
+                        <AppIcons.ArrowDownLeft className="w-5 h-5" />
+                      ) : isExpense ? (
+                        <AppIcons.Banknote className="w-5 h-5" />
+                      ) : (
+                        <AppIcons.Tag className="w-5 h-5" />
+                      )}
                     </div>
 
                     <div className="min-w-0">
@@ -639,8 +647,8 @@ export const MonthlyExpenditureView: React.FC<MonthlyExpenditureViewProps> = ({
           </div>
         ) : (
           <div className="p-12 text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-shark-750 text-slate-400 flex items-center justify-center mx-auto text-xl">
-              📂
+            <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-shark-750 text-slate-400 flex items-center justify-center mx-auto">
+              <AppIcons.FolderOpen className="w-6 h-6" />
             </div>
             <div>
               <p className="text-sm font-bold text-slate-800 dark:text-white">

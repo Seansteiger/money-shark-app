@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AppIcons } from './Icons';
 
 interface UpdateAnnouncementModalProps {
   isOpen: boolean;
@@ -7,7 +8,7 @@ interface UpdateAnnouncementModalProps {
 
 interface UpdateItem {
   id: string;
-  icon: string;
+  icon: React.ReactNode;
   title: string;
   shortSummary: string;
   details: string;
@@ -16,7 +17,7 @@ interface UpdateItem {
 const UPDATES: UpdateItem[] = [
   {
     id: 'grace-period',
-    icon: '🛡️',
+    icon: <AppIcons.ShieldCheck className="w-4 h-4 text-emerald-500" />,
     title: '7-Day Grace Period Protection',
     shortSummary: 'No compounding interest added on Days 31–37',
     details:
@@ -24,7 +25,7 @@ const UPDATES: UpdateItem[] = [
   },
   {
     id: 'pay-in-halves',
-    icon: '🌓',
+    icon: <AppIcons.HalfCircle className="w-4 h-4 text-amber-500" />,
     title: 'Pay in Halves (50% Installments)',
     shortSummary: 'Record 1st half & settlement payments with 1 tap',
     details:
@@ -32,7 +33,7 @@ const UPDATES: UpdateItem[] = [
   },
   {
     id: 'monthly-expenditure',
-    icon: '📊',
+    icon: <AppIcons.BarChart className="w-4 h-4 text-money-500" />,
     title: 'Monthly Financial Records & Cash Flow',
     shortSummary: 'Track capital outflow, collections & business costs',
     details:
@@ -40,7 +41,7 @@ const UPDATES: UpdateItem[] = [
   },
   {
     id: 'closed-loan',
-    icon: '➕',
+    icon: <AppIcons.Plus className="w-4 h-4 text-emerald-500" />,
     title: 'Add Loan from Closed Records',
     shortSummary: 'Re-lend to past borrowers with 1 click',
     details:
@@ -48,7 +49,7 @@ const UPDATES: UpdateItem[] = [
   },
   {
     id: 'client-list',
-    icon: '👥',
+    icon: <AppIcons.Users className="w-4 h-4 text-sky-500" />,
     title: 'Dedicated Client List',
     shortSummary: 'Client profiles stay saved permanently',
     details:
@@ -56,7 +57,7 @@ const UPDATES: UpdateItem[] = [
   },
   {
     id: 'inactivity-vault',
-    icon: '🛡️',
+    icon: <AppIcons.ShieldCheck className="w-4 h-4 text-teal-500" />,
     title: '6-Month Inactivity Archive',
     shortSummary: 'Optional auto-cleanup in Settings',
     details:
@@ -64,7 +65,7 @@ const UPDATES: UpdateItem[] = [
   },
   {
     id: 'sort-persistence',
-    icon: '🔀',
+    icon: <AppIcons.ArrowUpDown className="w-4 h-4 text-indigo-500" />,
     title: 'Permanent Sorting Preferences',
     shortSummary: 'Arrangement stays saved across refreshes',
     details:

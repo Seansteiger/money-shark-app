@@ -45,6 +45,7 @@ import { PaymentModal } from './components/PaymentModal';
 import { PortfolioAnalytics } from './components/PortfolioAnalytics';
 import { DuplicateCustomerModal } from './components/DuplicateCustomerModal';
 import { UpdateAnnouncementModal } from './components/UpdateAnnouncementModal';
+import { AppIcons } from './components/Icons';
 import { MonthlyExpenditureView } from './components/MonthlyExpenditureView';
 import { ExpenseModal } from './components/ExpenseModal';
 import { ToggleSwitch } from './components/ToggleSwitch';
@@ -2490,7 +2491,7 @@ export default function App() {
                     }}
                     className="text-xs text-money-500 hover:text-money-400 hover:underline cursor-pointer"
                   >
-                    ✉️ Sign in with 6-Digit Email Code instead
+                    <span className="inline-flex items-center gap-1.5 justify-center"><AppIcons.Mail className="w-4 h-4" /><span>Sign in with 6-Digit Email Code instead</span></span>
                   </button>
                 </div>
               )}
@@ -3233,11 +3234,11 @@ export default function App() {
                   </p>
                   <ul className="space-y-2 list-none">
                     <li className="flex items-start gap-2">
-                      <span className="text-emerald-400 font-bold">🛡️</span>
+                      <AppIcons.ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                       <span><strong className="text-white">30-Day Cloud Recovery Vault:</strong> Deleted loans and borrower files are never lost immediately. They are preserved in your cloud vault for 30 days and can be restored in 1 click.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-money-400 font-bold">🔐</span>
+                      <AppIcons.Lock className="w-4 h-4 text-money-400 shrink-0" />
                       <span><strong className="text-white">Hardware Biometric Shield:</strong> Protect your system using Touch ID, Face ID, or Windows Hello passkeys.</span>
                     </li>
                   </ul>
@@ -3292,7 +3293,7 @@ export default function App() {
                     onClick={() => setShowWalkthroughModal(false)}
                     className="px-5 py-2 rounded-xl bg-money-600 hover:bg-money-500 text-xs font-bold text-white transition-all shadow-md shadow-money-900/30"
                   >
-                    Finish Tour ✓
+                    <span className="inline-flex items-center gap-1"><span>Finish Tour</span><AppIcons.Check className="w-3.5 h-3.5" /></span>
                   </button>
                 )}
               </div>
@@ -3508,8 +3509,8 @@ export default function App() {
           {showUpdateNotificationBanner && (
             <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-money-500/10 to-teal-500/15 border border-emerald-500/30 text-slate-800 dark:text-slate-100 flex items-center justify-between gap-3 shadow-lg shadow-emerald-950/10 animate-in fade-in slide-in-from-top-2 duration-300">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-md shadow-emerald-600/30">
-                  🔔
+                <div className="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-600/30">
+                  <AppIcons.Bell className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
@@ -3757,7 +3758,7 @@ export default function App() {
                                 </button>
                                 {hasMultipleLoans && (
                                   <span className="text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold px-2.5 py-0.5 rounded-full border border-emerald-500/20 flex items-center gap-1">
-                                    <span>👥</span>
+                                    <AppIcons.Users className="w-3.5 h-3.5" />
                                     <span>{group.loans.length} loans on profile</span>
                                   </span>
                                 )}
@@ -3869,7 +3870,7 @@ export default function App() {
                                       className="px-3 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 rounded-xl text-xs font-bold transition-all active:scale-95 flex items-center gap-1 cursor-pointer"
                                       title={calc.isHalfPaid ? 'Record 2nd Half settlement payment' : 'Record a 50% half payment'}
                                     >
-                                      <span>🌓</span>
+                                      <AppIcons.HalfCircle className="w-3.5 h-3.5" />
                                       <span>{calc.isHalfPaid ? 'Pay 2nd Half' : 'Pay Half'}</span>
                                     </button>
                                     <button
@@ -3919,7 +3920,7 @@ export default function App() {
                                         title={`Within ${calc.gracePeriodDays}-Day Grace Window until ${calc.graceDeadlineDate}. No compounding interest will be added.`}
                                       >
                                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                        <span>🛡️ Grace Active: {calc.graceDaysRemaining}d left</span>
+                                        <span className="inline-flex items-center gap-1"><AppIcons.ShieldCheck className="w-3 h-3" /><span>Grace Active: {calc.graceDaysRemaining}d left</span></span>
                                       </span>
                                     ) : calc.riskCategory === 'GRACE_PERIOD' ? (
                                       <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] font-bold flex items-center gap-1.5" title={`Cycle 1: Day ${calc.daysElapsed}/30`}>
@@ -3943,7 +3944,7 @@ export default function App() {
                                         className="px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30 text-[11px] font-bold flex items-center gap-1"
                                         title="Borrower has settled 50% of the loan"
                                       >
-                                        <span>🌓</span>
+                                        <AppIcons.HalfCircle className="w-3 h-3" />
                                         <span>1st Half Paid</span>
                                       </span>
                                     )}
@@ -3958,7 +3959,7 @@ export default function App() {
                                       }}
                                       className="text-emerald-600 dark:text-emerald-400 hover:underline font-bold text-xs flex items-center gap-1 cursor-pointer"
                                     >
-                                      <span>✓ Paid {formatCurrency(calc.totalRepaid)}</span>
+                                      <span className="inline-flex items-center gap-1"><AppIcons.Check className="w-3.5 h-3.5" /><span>Paid {formatCurrency(calc.totalRepaid)}</span></span>
                                       <span className="text-slate-400 dark:text-shark-500 font-normal">
                                         ({calc.repaymentCount} {calc.repaymentCount === 1 ? 'payment' : 'payments'})
                                       </span>
@@ -3998,7 +3999,7 @@ export default function App() {
                   })}
                   {groupedActiveCustomers.length === 0 && (
                     <div className="text-center py-12 text-slate-400 dark:text-shark-500 bg-slate-50 dark:bg-shark-800/50 rounded-2xl border border-slate-200 dark:border-shark-700 border-dashed">
-                      <div className="text-3xl mb-2">🔍</div>
+                      <div className="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-shark-800 text-slate-400 flex items-center justify-center mx-auto mb-2"><AppIcons.Search className="w-5 h-5" /></div>
                       <p className="text-sm font-semibold text-slate-700 dark:text-shark-300">
                         {searchTerm ? 'No loans matching your search.' : 'No active loans in this category.'}
                       </p>
@@ -4353,7 +4354,7 @@ export default function App() {
                               </span>
                             ) : customerLoans.length > 0 ? (
                               <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-                                ✓ Settled
+                                <span className="inline-flex items-center gap-1"><AppIcons.Check className="w-3 h-3" /><span>Settled</span></span>
                               </span>
                             ) : (
                               <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/10 text-slate-500 dark:text-slate-400 border border-slate-500/20">
@@ -4826,7 +4827,7 @@ export default function App() {
                                 <div className="space-y-3">
                                   <div className="flex items-center justify-between">
                                     <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                                      <span>✓</span> Selected Borrower Profile
+                                      <span className="inline-flex items-center gap-1"><AppIcons.Check className="w-3.5 h-3.5" /><span>Selected Borrower Profile</span></span>
                                     </span>
                                     <button
                                       type="button"
@@ -4867,7 +4868,7 @@ export default function App() {
                                   </div>
 
                                   <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
-                                    <span>💡</span>
+                                    <AppIcons.Lightbulb className="w-4 h-4 text-emerald-500 shrink-0" />
                                     <span>
                                       This new loan will be added under <strong>{selectedCustomer?.name}</strong> with its own separate date, compounding schedule, and balance.
                                     </span>
@@ -5269,15 +5270,15 @@ export default function App() {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                     <div className="p-3 bg-white dark:bg-shark-800 rounded-lg border border-slate-200 dark:border-shark-700">
-                      <span className="font-bold text-money-600 dark:text-money-400 block mb-1">🏷️ Initial Markup (e.g. {tempSettings.globalInitialInterestRate}%)</span>
+                      <span className="font-bold text-money-600 dark:text-money-400 flex items-center gap-1.5 mb-1"><AppIcons.Tag className="w-3.5 h-3.5" /><span>Initial Markup (e.g. {tempSettings.globalInitialInterestRate}%)</span></span>
                       <span>Added immediately when a loan is issued. For instance, a R1,000 principal at {tempSettings.globalInitialInterestRate}% becomes R{1000 * (1 + (tempSettings.globalInitialInterestRate || 50) / 100)} total starting balance.</span>
                     </div>
                     <div className="p-3 bg-white dark:bg-shark-800 rounded-lg border border-slate-200 dark:border-shark-700">
-                      <span className="font-bold text-money-600 dark:text-money-400 block mb-1">📈 Monthly Compounding (e.g. {tempSettings.globalInterestRate}%)</span>
+                      <span className="font-bold text-money-600 dark:text-money-400 flex items-center gap-1.5 mb-1"><AppIcons.TrendingUp className="w-3.5 h-3.5" /><span>Monthly Compounding (e.g. {tempSettings.globalInterestRate}%)</span></span>
                       <span>After the grace window, each completed month compounds an extra {tempSettings.globalInterestRate}% on the outstanding balance.</span>
                     </div>
                     <div className="p-3 bg-white dark:bg-shark-800 rounded-lg border border-slate-200 dark:border-shark-700">
-                      <span className="font-bold text-emerald-600 dark:text-emerald-400 block mb-1">🛡️ Grace Buffer ({tempSettings.gracePeriodDays ?? 7} Days)</span>
+                      <span className="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 mb-1"><AppIcons.ShieldCheck className="w-3.5 h-3.5" /><span>Grace Buffer ({tempSettings.gracePeriodDays ?? 7} Days)</span></span>
                       <span>Borrowers who pay within {tempSettings.gracePeriodDays ?? 7} days after the 30-day cycle are protected from compounding interest penalties.</span>
                     </div>
                   </div>
@@ -5362,7 +5363,7 @@ export default function App() {
                   <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-shark-900/80 border border-slate-200 dark:border-shark-700/80 text-xs text-slate-500 dark:text-shark-400">
                     {tempSettings.autoRemoveInactiveClients ? (
                       <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1.5">
-                        <span>✓</span> Active: Inactive borrower profiles will automatically be archived to your 30-Day Recovery Vault. They can be restored with 1 click anytime.
+                        <AppIcons.Check className="w-3.5 h-3.5 shrink-0" /> Active: Inactive borrower profiles will automatically be archived to your 30-Day Recovery Vault. They can be restored with 1 click anytime.
                       </span>
                     ) : (
                       <span>
@@ -5388,7 +5389,7 @@ export default function App() {
                     </div>
 
                     <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full shrink-0">
-                      🛡️ Protected
+                      <span className="inline-flex items-center gap-1"><AppIcons.ShieldCheck className="w-3.5 h-3.5" /><span>Protected</span></span>
                     </span>
                   </div>
 
@@ -5881,7 +5882,7 @@ export default function App() {
                     : 'text-slate-500 dark:text-shark-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                ⚡ 1-Tap Profile (Fast)
+                <span className="inline-flex items-center gap-1.5"><AppIcons.Zap className="w-3.5 h-3.5" /><span>1-Tap Profile (Fast)</span></span>
               </button>
               <button
                 type="button"
@@ -5892,7 +5893,7 @@ export default function App() {
                     : 'text-slate-500 dark:text-shark-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                📤 Safari Share
+                <span className="inline-flex items-center gap-1.5"><AppIcons.Share className="w-3.5 h-3.5" /><span>Safari Share</span></span>
               </button>
             </div>
 
@@ -5928,7 +5929,7 @@ export default function App() {
                   download="MoneyShark.mobileconfig"
                   className="w-full py-3.5 bg-gradient-to-r from-money-600 to-emerald-600 hover:from-money-500 hover:to-emerald-500 active:scale-[0.98] text-white rounded-xl font-bold text-sm shadow-lg shadow-money-900/30 transition-all flex items-center justify-center gap-2 text-center"
                 >
-                  <span>⚡ Download 1-Tap App Profile</span>
+                  <span className="inline-flex items-center gap-1.5"><AppIcons.Zap className="w-4 h-4" /><span>Download 1-Tap App Profile</span></span>
                 </a>
               </div>
             )}

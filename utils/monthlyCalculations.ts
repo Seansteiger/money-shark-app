@@ -142,7 +142,7 @@ export function calculateMonthlySummaries(
         title: meta.label,
         subtitle: e.notes || 'Operating Expense',
         category: e.category,
-        statusBadge: `${meta.icon} ${meta.label}`,
+        statusBadge: meta.label,
         statusBadgeColor: `${meta.badgeBg} ${meta.color}`,
         notes: e.notes,
       };

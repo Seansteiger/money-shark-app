@@ -2,6 +2,7 @@ import React from 'react';
 import { Customer, Loan, AppSettings, Repayment } from '../types';
 import { calculateLoanDetails, formatCurrency, formatDate } from '../utils/calculations';
 import { CustomerAvatar } from './CustomerAvatar';
+import { AppIcons } from './Icons';
 
 interface DuplicateCustomerModalProps {
   isOpen: boolean;
@@ -38,8 +39,8 @@ export const DuplicateCustomerModal: React.FC<DuplicateCustomerModalProps> = ({
         {/* Header */}
         <div className="px-6 py-5 border-b border-slate-200 dark:border-shark-800 bg-slate-50 dark:bg-shark-900/70 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-lg">
-              👥
+            <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <AppIcons.Users className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -66,7 +67,7 @@ export const DuplicateCustomerModal: React.FC<DuplicateCustomerModalProps> = ({
           {/* Question Banner */}
           <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs space-y-1.5">
             <div className="font-bold text-emerald-800 dark:text-emerald-300 text-sm flex items-center gap-1.5">
-              <span>💡</span>
+              <AppIcons.Lightbulb className="w-4 h-4 text-emerald-500 shrink-0" />
               <span>Put this loan under the same profile?</span>
             </div>
             <p className="text-slate-600 dark:text-shark-300">
@@ -148,8 +149,9 @@ export const DuplicateCustomerModal: React.FC<DuplicateCustomerModalProps> = ({
           {/* New Loan Preview */}
           <div className="p-3.5 rounded-2xl bg-amber-500/5 border border-amber-500/20 flex items-center justify-between gap-3 text-xs">
             <div>
-              <div className="text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400">
-                ➕ New Loan Being Added
+              <div className="text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                <AppIcons.Plus className="w-3 h-3" />
+                <span>New Loan Being Added</span>
               </div>
               <div className="text-base font-bold font-mono text-slate-900 dark:text-white mt-0.5">
                 {formatCurrency(newLoanDetails.principal)}
@@ -173,7 +175,10 @@ export const DuplicateCustomerModal: React.FC<DuplicateCustomerModalProps> = ({
             onClick={onConfirmAddToExisting}
             className="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white rounded-2xl font-bold text-sm shadow-xl shadow-emerald-900/20 transition-all flex flex-col items-center justify-center cursor-pointer"
           >
-            <span>✅ Yes, Put Under Same Profile</span>
+            <span className="flex items-center gap-1.5">
+              <AppIcons.CheckCircle className="w-4 h-4" />
+              <span>Yes, Put Under Same Profile</span>
+            </span>
             <span className="text-[11px] font-normal text-emerald-100 mt-0.5">
               Organized under {matchingCustomer.name} (keeps separate dates & balances)
             </span>
@@ -184,7 +189,10 @@ export const DuplicateCustomerModal: React.FC<DuplicateCustomerModalProps> = ({
             onClick={onConfirmCreateSeparate}
             className="w-full py-2.5 px-4 bg-white dark:bg-shark-800 hover:bg-slate-100 dark:hover:bg-shark-700 active:scale-[0.98] text-slate-700 dark:text-shark-200 border border-slate-200 dark:border-shark-700 rounded-2xl font-semibold text-xs transition-all flex flex-col items-center justify-center cursor-pointer"
           >
-            <span>👤 No, Create as Separate Customer Profile</span>
+            <span className="flex items-center gap-1.5">
+              <AppIcons.User className="w-3.5 h-3.5" />
+              <span>No, Create as Separate Customer Profile</span>
+            </span>
             <span className="text-[10px] font-normal text-slate-500 dark:text-shark-400 mt-0.5">
               Treat as a different person with the same name
             </span>
