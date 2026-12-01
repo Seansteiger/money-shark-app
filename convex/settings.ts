@@ -68,7 +68,7 @@ export const save = mutation({
       globalCompoundMonthly: args.globalCompoundMonthly,
       gracePeriodDays: args.gracePeriodDays ?? existing?.gracePeriodDays ?? 7,
       isBiometricLockEnabled: args.isBiometricLockEnabled ?? existing?.isBiometricLockEnabled ?? false,
-      showHints: args.showHints ?? existing?.showHints ?? true,
+      showHints: args.showHints ?? existing?.showHints ?? false,
       autoRemoveInactiveClients: args.autoRemoveInactiveClients ?? existing?.autoRemoveInactiveClients ?? false,
       loanSortBy: args.loanSortBy ?? existing?.loanSortBy ?? "BALANCE_DESC",
       clientSortBy: args.clientSortBy ?? existing?.clientSortBy ?? "NAME_ASC",

@@ -236,7 +236,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   globalCompoundMonthly: true,
   gracePeriodDays: 7,
   isBiometricLockEnabled: false,
-  showHints: true,
+  showHints: false,
   autoRemoveInactiveClients: false,
   loanSortBy: 'BALANCE_DESC',
   clientSortBy: 'NAME_ASC',
@@ -337,10 +337,9 @@ export default function App() {
   const [trashActionStatus, setTrashActionStatus] = useState('');
   const [isRestoringTrash, setIsRestoringTrash] = useState(false);
 
-  // Interactive Hint & Walkthrough System State
+  // App Guide / Walkthrough Modal State (accessible from Settings)
   const [showWalkthroughModal, setShowWalkthroughModal] = useState(false);
   const [walkthroughStep, setWalkthroughStep] = useState(0);
-  const [dismissedDashboardHint, setDismissedDashboardHint] = useState(false);
 
   // Customer Management Modal State
   const [showCustomerModal, setShowCustomerModal] = useState(false);
@@ -1334,17 +1333,6 @@ export default function App() {
     }
   };
 
-  // --- Interactive Hint & Walkthrough Preference Handler ---
-  const handleToggleHints = async (enable: boolean) => {
-    const updated = { ...settings, showHints: enable };
-    setSettings(updated);
-    setTempSettings(prev => ({ ...prev, showHints: enable }));
-    try {
-      await saveSettings(updated);
-    } catch (err) {
-      console.error('Failed to update hint preference:', err);
-    }
-  };
 
   // Avatar file selection from device gallery (strictly zero AI usage)
   const handleFormAvatarFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -2592,7 +2580,7 @@ export default function App() {
       {/* HEADER - VISIBLE ALWAYS */}
       <header className="absolute top-0 left-0 right-0 h-16 bg-white dark:bg-shark-900 border-b border-slate-200 dark:border-shark-800 z-20 flex items-center justify-between px-4">
         <div className="flex items-center gap-2 sm:gap-3">
-          <button onClick={toggleMenu} className="p-2 -ml-2 rounded-lg text-slate-600 dark:text-white hover:bg-slate-100 dark:hover:bg-shark-800 transition-colors cursor-pointer" aria-label="Open Navigation Menu">
+          <button onClick={toggleMenu} className="hidden md:inline-flex p-2 -ml-2 rounded-lg text-slate-600 dark:text-white hover:bg-slate-100 dark:hover:bg-shark-800 transition-colors cursor-pointer" aria-label="Open Navigation Menu">
             <Icons.Menu />
           </button>
           <button
@@ -2625,18 +2613,6 @@ export default function App() {
             )}
           </button>
 
-          {/* Interactive Guided Tour Quick Trigger */}
-          <button
-            onClick={() => {
-              setWalkthroughStep(0);
-              setShowWalkthroughModal(true);
-            }}
-            className="p-1.5 rounded-xl text-slate-500 hover:text-money-600 dark:hover:text-money-400 hover:bg-slate-100 dark:hover:bg-shark-800 transition-colors cursor-pointer"
-            title="Interactive Setup Walkthrough & Hints"
-          >
-            <Icons.HelpCircle />
-          </button>
-
           {!isStandaloneApp && (
             <button
               onClick={handleInstallApp}
@@ -2658,7 +2634,7 @@ export default function App() {
 
       {/* SIDEBAR DRAWER - COLLAPSIBLE MENU */}
       <div
-        className={`fixed inset-y-0 left-0 w-72 bg-white dark:bg-shark-900 border-r border-slate-200 dark:border-shark-800 z-50 transform transition-transform duration-300 ease-in-out shadow-2xl flex flex-col ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
+        className={`hidden md:flex fixed inset-y-0 left-0 w-72 bg-white dark:bg-shark-900 border-r border-slate-200 dark:border-shark-800 z-50 transform transition-transform duration-300 ease-in-out shadow-2xl flex-col ${isMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
       >
         <div className="h-16 flex items-center justify-between px-4 border-b border-slate-200 dark:border-shark-800">
           <button
@@ -2717,7 +2693,7 @@ export default function App() {
           <div className="h-px bg-slate-200 dark:bg-shark-800"></div>
 
           <div>
-            <h3 className="px-3 mb-3 text-xs font-bold text-slate-400 dark:text-shark-500 uppercase">Assistance & Hints</h3>
+            <h3 className="px-3 mb-3 text-xs font-bold text-slate-400 dark:text-shark-500 uppercase">Updates</h3>
             <div className="space-y-2">
               <button
                 onClick={() => {
@@ -2738,26 +2714,6 @@ export default function App() {
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-money-500/10 text-money-600 dark:text-money-400 font-bold border border-money-500/20">
                   New
                 </span>
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsMenuOpen(false);
-                  setWalkthroughStep(0);
-                  setShowWalkthroughModal(true);
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-xl bg-money-500/10 hover:bg-money-500/20 border border-money-500/30 text-money-700 dark:text-money-400 transition-all text-left group cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="text-money-600 dark:text-money-400">
-                    <Icons.Lightbulb />
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold">Interactive Walkthrough</div>
-                    <div className="text-[10px] text-slate-500 dark:text-shark-400">System setup & features tour</div>
-                  </div>
-                </div>
-                <span className="text-xs font-bold text-money-600 dark:text-money-400">Start ›</span>
               </button>
             </div>
           </div>
@@ -2815,7 +2771,7 @@ export default function App() {
 
       {/* BACKDROP */}
       {isMenuOpen && (
-        <div onClick={toggleMenu} className="fixed inset-0 bg-black/50 z-40 backdrop-blur-sm transition-opacity"></div>
+        <div onClick={toggleMenu} className="hidden md:block fixed inset-0 bg-black/50 z-40 backdrop-blur-sm transition-opacity"></div>
       )}
 
       {/* RESET CONFIRMATION MODAL */}
@@ -3258,16 +3214,7 @@ export default function App() {
             )}
 
             {/* Bottom Controls */}
-            <div className="pt-2 flex items-center justify-between gap-3 border-t border-shark-800">
-              <button
-                type="button"
-                onClick={() => handleToggleHints(false)}
-                className="text-xs text-shark-400 hover:text-shark-200 transition-colors"
-                title="Turn off hints"
-              >
-                Turn off hints
-              </button>
-
+            <div className="pt-2 flex items-center justify-end gap-3 border-t border-shark-800">
               <div className="flex items-center gap-2">
                 {walkthroughStep > 0 && (
                   <button
@@ -3565,47 +3512,6 @@ export default function App() {
                   >
                     View Vault
                   </button>
-                </div>
-              )}
-
-              {/* Contextual Setup Hint Banner */}
-              {settings.showHints !== false && !dismissedDashboardHint && (
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-money-500/10 via-money-500/5 to-transparent border border-money-500/30 flex items-start sm:items-center justify-between gap-4 animate-in fade-in duration-300">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="p-2 bg-money-500/20 text-money-600 dark:text-money-400 rounded-xl shrink-0">
-                      <Icons.Lightbulb />
-                    </div>
-                    <div className="text-xs text-slate-700 dark:text-shark-300 min-w-0">
-                      <strong className="text-slate-900 dark:text-white font-semibold">Quick Setup Hint:</strong>{' '}
-                      You can set your default 50% upfront markup & 30% compounding rate in{' '}
-                      <button
-                        onClick={() => setView('settings')}
-                        className="text-money-600 dark:text-money-400 font-bold hover:underline inline"
-                      >
-                        Global Settings
-                      </button>
-                      . Need assistance?{' '}
-                      <button
-                        onClick={() => {
-                          setWalkthroughStep(0);
-                          setShowWalkthroughModal(true);
-                        }}
-                        className="text-money-600 dark:text-money-400 font-bold hover:underline inline"
-                      >
-                        Launch Interactive Tour
-                      </button>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setDismissedDashboardHint(true)}
-                      className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-white rounded-lg transition-colors"
-                      title="Dismiss Hint"
-                    >
-                      <Icons.X />
-                    </button>
-                  </div>
                 </div>
               )}
 
@@ -5155,12 +5061,26 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Note on Fixed Rates */}
-                    {formData.isFixedRate && (
-                      <div className="text-xs text-center text-slate-400 dark:text-shark-500 italic">
-                        Using global fixed rates. Unlock in menu to edit custom rates.
+                    {/* Fixed Rates Lock Toggle */}
+                    <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-shark-900 border border-slate-200 dark:border-shark-700">
+                      <div className="flex items-center gap-2.5 min-w-0 pr-2">
+                        <span className={formData.isFixedRate ? 'text-money-600 dark:text-money-400 shrink-0' : 'text-slate-400 shrink-0'}>
+                          {formData.isFixedRate ? <Icons.Lock /> : <Icons.Unlock />}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">Use Global Fixed Rates</div>
+                          <div className="text-[11px] text-slate-500 dark:text-shark-400 truncate">
+                            {formData.isFixedRate ? 'Locked to your global default interest rates' : 'Custom rates enabled for this loan'}
+                          </div>
+                        </div>
                       </div>
-                    )}
+                      <ToggleSwitch
+                        checked={Boolean(formData.isFixedRate)}
+                        onChange={(val) => setFormData(prev => ({ ...prev, isFixedRate: val }))}
+                        size="sm"
+                        label="Use global fixed rates"
+                      />
+                    </div>
 
                     <div>
                       <label className="block text-xs font-bold text-slate-500 dark:text-shark-500 uppercase mb-1">Notes</label>
@@ -5301,42 +5221,27 @@ export default function App() {
 
                 <div className="h-px bg-slate-200 dark:bg-shark-700 my-4"></div>
 
-                {/* INTERACTIVE GUIDANCE & HINTS */}
-                <div className="space-y-4">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-money-500 shrink-0"><Icons.Lightbulb /></span>
-                        <h3 className="font-semibold text-slate-900 dark:text-white">Interactive Setup Hints & Guidance</h3>
-                      </div>
-                      <p className="text-sm text-slate-500 dark:text-shark-400 mt-1">
-                        Display helpful setup reminders, rate hints, and feature tooltips throughout the app.
-                      </p>
+                {/* APPEARANCE / THEME */}
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-money-500 shrink-0">
+                        {theme === 'dark' ? <Icons.Moon /> : <Icons.Sun />}
+                      </span>
+                      <h3 className="font-semibold text-slate-900 dark:text-white">Appearance</h3>
                     </div>
-
-                    <ToggleSwitch
-                      checked={tempSettings.showHints !== false}
-                      onChange={(val) => setTempSettings({ ...tempSettings, showHints: val })}
-                      label="Interactive setup hints and guidance"
-                    />
+                    <p className="text-sm text-slate-500 dark:text-shark-400 mt-1">
+                      Currently using {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}. Switch between dark and light themes.
+                    </p>
                   </div>
-
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-shark-900/80 border border-slate-200 dark:border-shark-700/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-                    <div className="text-slate-600 dark:text-shark-300">
-                      Need a complete interactive walkthrough of rates, customers, AI receipts, and security?
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setWalkthroughStep(0);
-                        setShowWalkthroughModal(true);
-                      }}
-                      className="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-money-600 hover:bg-money-500 active:bg-money-700 text-white font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm shrink-0 active:scale-95"
-                    >
-                      <Icons.Lightbulb />
-                      <span>Launch Interactive Tour</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-shark-900 dark:hover:bg-shark-700 border border-slate-200 dark:border-shark-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all flex items-center gap-2 shrink-0 cursor-pointer active:scale-95"
+                  >
+                    {theme === 'dark' ? <Icons.Sun /> : <Icons.Moon />}
+                    <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
+                  </button>
                 </div>
 
                 <div className="h-px bg-slate-200 dark:bg-shark-700 my-4"></div>
@@ -5518,6 +5423,24 @@ export default function App() {
                   </button>
                 </div>
 
+                <div className="h-px bg-slate-200 dark:bg-shark-700 my-4"></div>
+
+                {/* ACCOUNT SESSION (LOG OUT) */}
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div>
+                    <h3 className="font-semibold text-slate-900 dark:text-white">Account Session</h3>
+                    <p className="text-sm text-slate-500 dark:text-shark-400 mt-0.5">Sign out of your Money-Shark account on this device.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 hover:bg-red-50 dark:bg-shark-900 dark:hover:bg-red-900/20 text-slate-700 hover:text-red-600 dark:text-slate-300 dark:hover:text-red-400 border border-slate-200 dark:border-shark-700 hover:border-red-200 dark:hover:border-red-900/40 transition-colors cursor-pointer shrink-0 font-semibold text-xs active:scale-95"
+                  >
+                    <Icons.LogOut />
+                    <span>Log Out</span>
+                  </button>
+                </div>
+
                 <div className="bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-900/30 rounded-xl p-5 mt-8">
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
@@ -5537,11 +5460,29 @@ export default function App() {
 
               </div>
 
-              {/* USER MANUAL */}
-              <div className="bg-white dark:bg-shark-800 rounded-2xl border border-slate-200 dark:border-shark-700 p-6 shadow-xl shadow-slate-200/50 dark:shadow-none transition-colors duration-300 mt-6">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                  <Icons.FileText /> User Manual
-                </h2>
+              {/* APP GUIDE & USER MANUAL (ONLY IN SETTINGS) */}
+              <div className="bg-white dark:bg-shark-800 rounded-2xl border border-slate-200 dark:border-shark-700 p-6 shadow-xl shadow-slate-200/50 dark:shadow-none transition-colors duration-300 mt-6 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <Icons.FileText /> App Guide
+                    </h2>
+                    <p className="text-xs text-slate-500 dark:text-shark-400 mt-0.5">
+                      Step-by-step guide to loans, grace periods, half-payments, and security.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setWalkthroughStep(0);
+                      setShowWalkthroughModal(true);
+                    }}
+                    className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-money-600 hover:bg-money-500 active:bg-money-700 text-white text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm shrink-0 active:scale-95"
+                  >
+                    <Icons.HelpCircle />
+                    <span>Launch Interactive Guide</span>
+                  </button>
+                </div>
                 <div className="space-y-4 text-sm text-slate-600 dark:text-shark-300">
                   <div className="p-3 bg-slate-50 dark:bg-shark-900 rounded-lg border border-slate-200 dark:border-shark-700">
                     <strong className="block text-shark-800 dark:text-white mb-1">1. Dashboard Overview & Real-Time Tracking</strong>
